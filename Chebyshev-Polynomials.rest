@@ -1,0 +1,103 @@
+Overview
+================================================================================
+This module allows you to compute an arbitrary Chebyshev polynomial of a
+matrix, based on the supplied coefficients. The Chebyshev polynomials are
+defined as:
+
+.. math:: T_0 = I
+
+.. math:: T_1 = A
+
+.. math:: T_{i+1} = 2AT_i - T_{i-1}.
+
+Method
+================================================================================
+We have two implementations available. The first computes the function
+in the straightforward way. At each step, the next Polynomial is computed,
+and added to the output matrix. 
+
+Unfortunately, this is slow. However, it has the advantage of being low in 
+memory, and potentially this approach could be modified for when you have
+to compute many different functions of the same matrix (each with different
+coefficients).
+
+A faster way is based on a divide and conquer method. I'll sketch it out here.
+Consider a low degree function:
+
+.. math:: f(A) = a_0T_0 + a_1T_1 + a_2T_2 + a_3T_3
+
+Normally you would have to compute each Chebyshev polynomial, and sum it together.
+But we can also write this is a divide and conquer fashion, using the relationship:
+
+.. math:: T_{n+m}(A) = 2T_n(A)T_m - T_{|n-m|}(A)
+
+Now rewrite the above equation:
+
+.. math:: f(A) = a_0T_0 + a_1T_1 + a_2(2T_2T_0 - T_2) + a_3(2T_2T_1 - T_1)
+
+.. math:: f(A) = a_0T_0 + (a_1-a_3)T_1 + 2T_2(a_2T_0 + a_3T_1) - a_2T_2
+
+
+If you do this recursively, you end up only have to compute the powers of 2 T matrices, and then do one multiplication at each level to sum things back together. 
+
+.. sourcecode:: python
+  def DivideCompute(InputMatrix,coefficients):
+    matrix_size = InputMatrix.shape[0]
+    identity_matrix = scipy.sparse.identity(matrix_size)
+    degree = len(coefficients)
+
+    log2degree = 1
+    while 2**log2degree <= len(coefficients):
+      log2degree = log2degree + 1
+
+    t_powers = []
+    t_powers.append(identity_matrix)
+    if degree == 1:
+      OutputMatrix = t_powers[0] * coefficients[0]
+      return OutputMatrix
+    t_powers.append(InputMatrix.copy())
+
+    # Compute The Power Of Two Matrices
+    for i in range(2,log2degree):
+      t_powers.append(2*t_powers[i-1].dot(t_powers[i-1]) - identity_matrix)
+
+    return ComputeRecursive(coefficients,t_powers)
+
+  def ComputeRecursive(coefficients,t_powers,depth=1):
+    ## Handle the base case
+    if len(coefficients) == 2:
+      return coefficients[0] * t_powers[0] + coefficients[1] * t_powers[1]
+
+    midpoint = len(coefficients)/2
+    ## Adjust The Coefficients
+    left_coefficients  = coefficients[0:midpoint].copy()
+    right_coefficients = coefficients[midpoint:].copy()
+    for i in range(1,len(left_coefficients)):
+      left_coefficients[i] = left_coefficients[i] - coefficients[len(coefficients)-i]
+
+    full_midpoint = len(t_powers) - depth
+
+    return ComputeRecursive(left_coefficients,t_powers,depth+1) \
+           + 2.0*t_powers[full_midpoint].dot( \
+           ComputeRecursive(right_coefficients,t_powers,depth+1)) \
+           - right_coefficients[0]*t_powers[full_midpoint]
+
+How to Cite
+================================================================================
+I think it is important to cite this paper by Liang. 
+::
+    @article{liang2003improved,
+    title={Improved Fermi operator expansion methods for fast electronic structure calculations},
+    author={Liang, WanZhen and Saravanan, Chandra and Shao, Yihan and Baer, Roi and Bell, Alexis T and Head-Gordon, Martin},
+    journal={The Journal of chemical physics},
+    volume={119},
+    number={8},
+    pages={4117--4125},
+    year={2003},
+    publisher={AIP}
+    }
+
+However, to be honest I found it a little difficult to understand. So
+instead of using their divide and conquer based on even's and odds, I used
+the factorization presented above. It's really the same idea, but I think it's
+much easier to program.
