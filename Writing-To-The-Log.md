@@ -7,7 +7,7 @@ we will explain how to use NTPoly's logging module to write YAML files.
 
 # YAML
 
-Information about YAML can be found `here <http://www.yaml.org>`_. We choose
+Information about YAML can be found [http://www.yaml.org](here). We choose
 YAML because it easy for both humans and computers to read. Our expectations
 is that log data will be mainly read by humans, but having the option to 
 easily parse it with a program can come in handy. 
