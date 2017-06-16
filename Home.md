@@ -1,0 +1,1 @@
+The main purpose of this Wiki is to document the theory behind the different matrix functions. Each function should be documented here with a description of what it computes, an overview of the method, a simple python implementation (if practical), and a list of papers to cite.
