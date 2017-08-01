@@ -35,7 +35,7 @@ We'll call it McWeenyModule.f90.
 
   module McWeenyModule
     use IterativeSolversModule
-    use DistributedBlockedSparseMatrixModule
+    use DistributedSparseMatrixModule
     use DistributedMatrixMemoryPoolModule
     use DataTypesModule
     use mpi
@@ -45,12 +45,12 @@ We'll call it McWeenyModule.f90.
     subroutine SolveMcWeeny(Hamiltonian, InverseSquareRoot, Density, &
       & chemical_potential, solver_parameters_in)
       !! Parameters
-      type(DistributedSparseMatrix), intent(in)  :: Hamiltonian, InverseSquareRoot
-      type(DistributedSparseMatrix), intent(inout) :: Density
+      type(DistributedSparseMatrix_t), intent(in)  :: Hamiltonian, InverseSquareRoot
+      type(DistributedSparseMatrix_t), intent(inout) :: Density
       real(NTREAL), intent(in) :: chemical_potential
-      type(IterativeSolverParameters), intent(in), optional :: solver_parameters_in
+      type(IterativeSolverParameters_t), intent(in), optional :: solver_parameters_in
       !! Handling Optional Parameters
-      type(IterativeSolverParameters) :: solver_parameters
+      type(IterativeSolverParameters_t) :: solver_parameters
 
       !! Optional Parameters
       if (present(solver_parameters_in)) then
