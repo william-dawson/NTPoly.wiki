@@ -34,5 +34,14 @@ subroutine that takes in a bibtex key (see the Citations.bib file).
 Nothing should be written to the log unless an explicit be_verbose flag
 has been passed to that subroutine. For solvers, there are verbosity settings
 in the solver parameter modules. This convention is to allow some programs
-to use NTPoly without interfering with their own logging system. Only the
-root process should write to the log.
+to use NTPoly without interfering with their own logging system. 
+
+
+## Logging Example
+
+    IF (be_verbose) THEN
+      CALL EnterSubLog
+      CALL WriteElement(key="Routine", text_value_in="log_example")
+      CALL WriteElement(key="Times_Printed", int_value_in=1)
+      CALL ExitSubLog
+    END IF
