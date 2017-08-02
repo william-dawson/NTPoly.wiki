@@ -23,3 +23,6 @@ to run a beautify script in your pull request.
 
 If your code makes use of something from the literature, put a reference to it
 in the Citations.bib file. 
+
+For floating point values, please use the types in the DataTypesModule. This
+helps maintain C compatibility and makes it easier to change the precision. 
