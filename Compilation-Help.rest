@@ -16,7 +16,7 @@ CMake is used for the build system. SWIG is used to expose an interface to
 languages other than Fortran, C, and C++. Python is used for testing NTPoly.
 SWIG is required to run the python tests, so it is definitely encouraged.
 
-Build Examples
+Toolchain Examples
 ================================================================================
 Here we will go into detail about building for a few sample systems.
 
@@ -88,3 +88,49 @@ The compiler wrappers are supplied by Fujitsu. In this case, we show optimized
 flags such as ``-Kfast``. ``-Cpp`` is for the preprocessor, and ``--linkfortran``
 is necessary to call Fortran from C++. I had to install my own version of
 python locally.
+
+Linking Your Own Code with NTPoly
+================================================================================
+Most of the linking details are hidden by CMake, so here we will explicitly
+discuss how to manually link your code with NTPoly. These details are also
+discussed in the ReadMe files in the Examples directory.
+
+Linking Fortran Code
+--------------------------------------------------------------------------------
+Linking against a Fortran code is the simplest case. After NTPoly has been
+compiled, the compiled module files are stored in Build/include, and the
+compiled object files are stored in a library in Build/lib. Thus, you should
+add the include line ``-I/path/to/Build/include`` and the link directory line
+``-L/path/to/Build/lib``. The Fortran library is libNTPoly.a, so link against it
+with ``-lNTPoly``. NTPoly also requires openmp, so be sure to use the
+appropriate compiler flags.
+
+Linking C++ Code
+--------------------------------------------------------------------------------
+For a C++ code, you need both a C++ and Fortran compilers. First, compile your
+code to object files using the C++ compiler. The necessary header files
+can be included with ``-I/path/to/Source/CPlusPlus -I/path/to/Source/C``. 
+
+Next, you need to link your code against NTPoly. To link, we recommend using a 
+Fortrancompiler. The library files are all located in /path/to/Build/lib , and 
+you need to link against all the library files in that directory. The following
+link line should work 
+``-L/path/to/Build/lib -lNTPolyCPP -lNTPolyWrapper -lNTPoly``.
+
+Since we are linking C++ code with a Fortran compiler, the basic C++ libraries 
+need to be manually linked. For gfortran ``-lstdc++`` should suffice. For
+the Intel compiler, you need to use ``-cxxlib -nofor_main``. 
+
+As with Fortran code, openmp is a requirement, so be sure to pass the appropriate
+compiler flags.
+
+Linking Python Code
+--------------------------------------------------------------------------------
+The only necessary step for linking your python code is to set the environment
+variable ``PYTHONPATH`` to include ``/path/to/Build/python``.
+
+If you encounter difficulties with python, check to make sure there aren't
+multiple versions of python on your computer. Sometimes SWIG will generate python
+code that is compatible with the wrong version. You can look at the MacBook pro
+compilation section of this page to learn how to specify which python version
+NTPoly is linked against.
