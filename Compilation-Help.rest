@@ -65,7 +65,7 @@ This isn't pretty. Here we go.
 Unfortunately, the flavor of python that comes with the Mac doesn't have all the features we want. 
 The solution is to install a newer version using the brew package manager. However, CMake
 gets very confused by all these versions of python sitting around, so we have to manually
-specify a lot.
+specify a lot. There is also a separate Mac target file that works for python3. 
 
 The flags are similar to the intel case.
 
