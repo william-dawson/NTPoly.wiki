@@ -8,8 +8,9 @@ Dependencies
 ================================================================================
 Building NTPoly requires the following software:
 
-- CMake
-- SWIG (optional)
+- CMake (version 3.2 and up)
+- MPI (Version 3 API)
+- SWIG (optional, version 3 and up)
 - Python 2.7+ (optional)
 
 CMake is used for the build system. SWIG is used to expose an interface to 
@@ -134,3 +135,19 @@ multiple versions of python on your computer. Sometimes SWIG will generate pytho
 code that is compatible with the wrong version. You can look at the MacBook pro
 compilation section of this page to learn how to specify which python version
 NTPoly is linked against.
+
+Travis CI Build
+================================================================================
+As a last resort of compilation help, I think the Travis CI build can be 
+instructive. You can read the ``.travis.yml`` file to see in detail what
+steps are performed to compile NTPoly from scratch on Ubuntu Trusty Tahr. 
+
+Using aptitude, we install ``gfortran``, the python development environment,
+``doxygen``, and ``cmake``. Depending on your version of Linux, you might also
+be able to install ``openmpi`` and ``swig`` using aptitude, but we install from
+source because we need to use newer versions than are in the Trusty Tahr
+repositories. 
+
+We also install ``scipy``, ``numpy``, and ``mpi4py`` using ``pip``. From there,
+we can follow the basic installation instructions using the ``Linux.cmake`` 
+toolchain file. 
