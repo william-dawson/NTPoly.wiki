@@ -21,6 +21,7 @@ below example) because we only need 32 coefficients to accurately compute
 the exponential. 
 
 .. sourcecode:: python
+
   matrix_dimension = InputMatrix.shape[0]
   min_val, max_val = Helper.EigenCircle(InputMatrix)
   spectral_radius = max_val
