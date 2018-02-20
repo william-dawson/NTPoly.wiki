@@ -1,8 +1,10 @@
-## Overview
+Overview
+================================================================================
 
 In the trigonometric solvers module, we provide support for computing the sine and cosine of matrices. 
 
-## Method
+Method
+================================================================================
 
 The basis of these methods is to expand the cosine function on a set of Chebyshev polynomials, and use that to compute the matrix function. Using the base cosine function, it is of course possible to also compute the sine function, using the identity:
 
@@ -14,20 +16,12 @@ One difficulty of this approach is that the spectrum of the input matrix not nec
 
 The cosine function is an even function, which allows for further savings when expanding the matrix using Chebyshev polynomials. 
 
-## How To Cite
+How To Cite
+================================================================================
 
 It's appropriate to cite the following two articles for the basic double angle method:
 
-@article{serbin1980algorithm,
-  title={An algorithm for computing the matrix cosine},
-  author={Serbin, Steven M and Blalock, Sybil A},
-  journal={SIAM Journal on Scientific and Statistical Computing},
-  volume={1},
-  number={2},
-  pages={198--204},
-  year={1980},
-  publisher={SIAM}
-}
+
 
 @article{higham2003computing,
   title={Computing the matrix cosine},
