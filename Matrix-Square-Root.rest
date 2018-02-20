@@ -1,7 +1,8 @@
 Overview
 ================================================================================
 
-The Square Root module allows you to compute either a matrix square root, or the inverse square root of a matrix.
+The Square Root module allows you to compute either a matrix square root, or the
+inverse square root of a matrix.
 
 .. math:: f(A) = A^\frac{1}{2}
 
@@ -16,7 +17,7 @@ an example of how it might be implemented.
 
   def ComputeSqrt(InputMatrix):
     matrix_dimension = InputMatrix.shape[0]
-    identity_matrix = scipy.sparse.identity(matrix_dimension)
+    identity_matrix = identity(matrix_dimension)
 
     min_val, max_val = Helper.EigenCircle(InputMatrix)
     lamda = 2.0/(max_val+min_val)
@@ -28,15 +29,15 @@ an example of how it might be implemented.
       Xk = lamda*Yk.dot(Zk)
       Tk = 0.5*(3.0*identity_matrix - Xk) 
       Ykplusone = Tk.dot(Yk)
-      norm_value = scipy.sparse.linalg.norm(Yk - Ykplusone)
+      norm_value = norm(Yk - Ykplusone)
       Zk = Zk.dot(Tk)
       Yk = Ykplusone.copy()
 
       if (norm_value < 1e-10):
         break
 
-    return_mat = math.sqrt(lamda)*Yk
-    inverse_return_mat = math.sqrt(lamda)*Zk
+    return_mat = sqrt(lamda)*Yk
+    inverse_return_mat = sqrt(lamda)*Zk
 
 
 How to Cite
