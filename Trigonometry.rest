@@ -17,53 +17,54 @@ One difficulty of this approach is that the spectrum of the input matrix not nec
 The cosine function is an even function, which allows for further savings when expanding the matrix using Chebyshev polynomials. 
 
 Example Implementation
+================================================================================
 
 .. sourcecode:: python
-def DivideChebCompute(InputMatrix):
-  # Determine the Scaling Factor
-  matrix_dimension = InputMatrix.shape[0]
-  min_val, max_val = Helper.EigenCircle(InputMatrix)
-  spectral_radius = max_val
-  sigma_val = 1
-  sigma_counter = 1
-  while spectral_radius/sigma_val > 1.0:
-    sigma_val = sigma_val*2
-    sigma_counter = sigma_counter + 1
-  ScaledMatrix = InputMatrix/sigma_val
+  def DivideChebCompute(InputMatrix):
+    # Determine the Scaling Factor
+    matrix_dimension = InputMatrix.shape[0]
+    min_val, max_val = Helper.EigenCircle(InputMatrix)
+    spectral_radius = max_val
+    sigma_val = 1
+    sigma_counter = 1
+    while spectral_radius/sigma_val > 1.0:
+      sigma_val = sigma_val*2
+      sigma_counter = sigma_counter + 1
+    ScaledMatrix = InputMatrix/sigma_val
 
-  # Compute the chebyshev coefficients
-  x = linspace(-1,1,2000)
-  y = [cos(i) for i in x]
-  coefficient_list = chebfit(x,y,17)
+    # Compute the chebyshev coefficients
+    x = linspace(-1,1,2000)
+    y = [cos(i) for i in x]
+    coefficient_list = chebfit(x,y,17)
 
-  identity_matrix = identity(matrix_dimension)
-  # Basic
-  T0 = scipy.sparse.identity(matrix_dimension)
-  T1 = ScaledMatrix.copy()
-  T2 = 2.0*ScaledMatrix.dot(T1) - T0
+    identity_matrix = identity(matrix_dimension)
+    # Basic
+    T0 = scipy.sparse.identity(matrix_dimension)
+    T1 = ScaledMatrix.copy()
+    T2 = 2.0*ScaledMatrix.dot(T1) - T0
 
-  # First Half
-  T4 = 2.0*T2.dot(T2) - T0
-  T6 = 2.0*T4.dot(T2) - T2
-  T8 = 2.0*T6.dot(T2) - T4
+    # First Half
+    T4 = 2.0*T2.dot(T2) - T0
+    T6 = 2.0*T4.dot(T2) - T2
+    T8 = 2.0*T6.dot(T2) - T4
 
-  # Compute the second half
-  OutputMatrix = 0.5*coefficient_list[16]*T8
-  OutputMatrix = OutputMatrix + 0.5*coefficient_list[14]*T6
-  OutputMatrix = OutputMatrix + 0.5*coefficient_list[12]*T4
-  OutputMatrix = OutputMatrix + 0.5*coefficient_list[10]*T2
-  OutputMatrix = T8.dot(OutputMatrix)
+    # Compute the second half
+    OutputMatrix = 0.5*coefficient_list[16]*T8
+    OutputMatrix = OutputMatrix + 0.5*coefficient_list[14]*T6
+    OutputMatrix = OutputMatrix + 0.5*coefficient_list[12]*T4
+    OutputMatrix = OutputMatrix + 0.5*coefficient_list[10]*T2
+    OutputMatrix = T8.dot(OutputMatrix)
 
-  # Add in the first half
-  OutputMatrix = OutputMatrix + (coefficient_list[8])*T8
-  OutputMatrix = OutputMatrix + (coefficient_list[6]+coefficient_list[10]/2.0)*T6
-  OutputMatrix = OutputMatrix + (coefficient_list[4]+coefficient_list[12]/2.0)*T4
-  OutputMatrix = OutputMatrix + (coefficient_list[2]+coefficient_list[14]/2.0)*T2
-  OutputMatrix = OutputMatrix + (coefficient_list[0]+coefficient_list[16]/2.0)*T0
+    # Add in the first half
+    OutputMatrix = OutputMatrix + (coefficient_list[8])*T8
+    OutputMatrix = OutputMatrix + (coefficient_list[6]+coefficient_list[10]/2.0)*T6
+    OutputMatrix = OutputMatrix + (coefficient_list[4]+coefficient_list[12]/2.0)*T4
+    OutputMatrix = OutputMatrix + (coefficient_list[2]+coefficient_list[14]/2.0)*T2
+    OutputMatrix = OutputMatrix + (coefficient_list[0]+coefficient_list[16]/2.0)*T0
 
-  for i in range(0,sigma_counter-1):
-    OutputMatrix = 2.0*OutputMatrix.dot(OutputMatrix) - identity_matrix
-  return OutputMatrix
+    for i in range(0,sigma_counter-1):
+      OutputMatrix = 2.0*OutputMatrix.dot(OutputMatrix) - identity_matrix
+    return OutputMatrix
 
 How To Cite
 ================================================================================
