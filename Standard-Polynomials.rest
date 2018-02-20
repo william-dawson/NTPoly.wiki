@@ -31,7 +31,6 @@ Here is a reference to the method of Paterson and Stockmeyer.
 
 Citing Horner's method is probably optional at this point, but it might make for
 an enjoyable read:
-
 ::
   @article{horner1819xxi,
   title={XXI. A new method of solving numerical equations of all orders, by continuous approximation},
