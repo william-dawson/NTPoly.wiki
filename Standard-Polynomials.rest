@@ -5,8 +5,8 @@ NTPoly provides support for computing arbitrary standard polynomials of a matrix
 
 .. image:: http://mathurl.com/ybetwsbq.png
 
-First, construct a polynomial using the type `Polynomial_t`. Next, one can set
-the coefficients of that polynomial using the `SetCoefficient` routine. Finally
+First, construct a polynomial using the type ``Polynomial_t``. Next, one can set
+the coefficients of that polynomial using the ``SetCoefficient`` routine. Finally
 the polynomial can be evaluated using either the method of Horner or Paterson and
 Stockmeyer.
 
