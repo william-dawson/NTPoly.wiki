@@ -1,3 +1,4 @@
-Frequently Asked Questions
-================================================================================
-Nobody has asked any questions yet!
+Is it ok to use the version in the master branch?
+  Yes. All of the same regression tests are run on the master branch before any commits are merged back into it. This means the master branch is at least as safe as any release. However, the documentation in the master branch may be incomplete. 
+
+
