@@ -11,7 +11,8 @@ Hermite polynomials have been implemented, and are defined as:
 .. math:: T_{i+1} = 2AT_i - 2iT_{i-1}.
 
 The benefit of Hermite polynomials is that they are defined on arbitrary
-intervals, instead of just [-1,1] like the Chebyshev polynomials are.
+intervals, instead of just [-1,1] like the Chebyshev polynomials are. This
+makes Hermite polynomials very useful for testing out new functions.
 
 How to Cite
 ================================================================================
