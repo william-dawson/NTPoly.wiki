@@ -1,0 +1,35 @@
+General Matrix Roots
+================================================================================
+Arbitrary matrix roots and inverse roots can also be computed with NTPoly.
+The arbitrary inverse root is particularly important for computing the matrix
+logarithm.
+
+Method
+================================================================================
+To compute matrix roots, we use a coupled inverse Newton iteration which can
+compute arbitrary inverse matrix roots.
+
+..image:: http://mathurl.com/y763ba99
+
+..image:: http://mathurl.com/y7swefz5
+
+..image:: http://mathurl.com/ya5umx2z
+
+..image:: http://mathurl.com/y8khq8qe
+
+This method also requires first computing two successive square roots of the matrix
+to bring the spectrum into the correct bounds (see the Square Root Solvers wiki
+page). 
+
+How To Cite
+================================================================================
+Please cite the following textbook:
+
+::
+  @book{higham2008functions,
+  title={Functions of matrices: theory and computation},
+  author={Higham, Nicholas J},
+  volume={104},
+  year={2008},
+  publisher={Siam}
+  }
