@@ -1,6 +1,6 @@
 Overview
 ================================================================================
-The `DensityMatrixSolversModule` contains subroutines that can compute the 
+The ``DensityMatrixSolversModule`` contains subroutines that can compute the 
 density matrix from a Hamiltonian using density matrix purification. Two of
 the methods implemented are of the "Trace Resetting" variety.
 
