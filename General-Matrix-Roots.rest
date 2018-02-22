@@ -23,7 +23,7 @@ page).
 
 How To Cite
 ================================================================================
-Please cite the following textbook:
+Please cite the following textbook
 
 ::
   @book{higham2008functions,
@@ -33,3 +33,4 @@ Please cite the following textbook:
   year={2008},
   publisher={Siam}
   }
+
