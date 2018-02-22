@@ -9,13 +9,13 @@ Method
 To compute matrix roots, we use a coupled inverse Newton iteration which can
 compute arbitrary inverse matrix roots.
 
-..image:: http://mathurl.com/y763ba99.png
+.. image:: http://mathurl.com/y763ba99.png
 
-..image:: http://mathurl.com/y7swefz5.png
+.. image:: http://mathurl.com/y7swefz5.png
 
-..image:: http://mathurl.com/ya5umx2z.png
+.. image:: http://mathurl.com/ya5umx2z.png
 
-..image:: http://mathurl.com/y8khq8qe.png
+.. image:: http://mathurl.com/y8khq8qe.png
 
 This method also requires first computing two successive square roots of the matrix
 to bring the spectrum into the correct bounds (see the Square Root Solvers wiki
