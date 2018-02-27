@@ -10,33 +10,33 @@ Here is an example implementation.
 
 .. sourcecode:: python
 
-      Xk = identity_mat*(nel*0.5/WorkingH.shape[0])
-      GradStart = 6.0*numpy.dot((identity_mat - Xk),numpy.dot(Xk,WorkingH))
-      mu = numpy.trace(GradStart)/WorkingH.shape[0]
+      Xk = identity_mat*(nel*0.5/H.shape[0])
+      GradStart = 6.0*dot((identity_mat - Xk),dot(Xk,H))
+      mu = trace(GradStart)/H.shape[0]
       Gradient = GradStart - mu*identity_mat
       Hk = -1.0 * Gradient
       Gk = -1.0 * Gradient
-      for i in range(0,200):
-        HHF = numpy.sum(numpy.multiply(Hk,numpy.multiply(Hk,WorkingH)))
-        b = numpy.sum(numpy.multiply(Hk,Gradient))
-        c = 3.0*numpy.sum(numpy.multiply(identity_mat - 2.0*Xk,HHF))
-        d = -2.0*numpy.sum(numpy.multiply(Hk,HHF))
+      for i in range(0,1000):
+        HHF = sum(multiply(Hk,multiply(Hk,H)))
+        b = sum(multiply(Hk,Gradient))
+        c = 3.0*sum(multiply(identity_mat - 2.0*Xk,HHF))
+        d = -2.0*sum(multiply(Hk,HHF))
         p = [0, 0, 0]
         p[2] = b 
         p[1] = 2*c 
         p[0] = 3*d 
-        roots = numpy.roots(p)
+        roots = roots(p)
         if 2*c + 6*d*roots[0] > 0:
           step_size = roots[0]
         else:
           step_size = roots[1]
         Xk = Xk + step_size*Hk
-        GradStart = 6.0*numpy.dot((identity_mat - Xk),numpy.dot(Xk,WorkingH))
-        mu = numpy.trace(GradStart)/WorkingH.shape[0]
+        GradStart = 6.0*dot((identity_mat - Xk),dot(Xk,H))
+        mu = trace(GradStart)/H.shape[0]
         Gradient = GradStart - mu*identity_mat
         Gkplus1 = -1.0 * Gradient
-        gamma = numpy.sum(numpy.multiply(Gkplus1-Gk,Gkplus1))
-        gamma = gamma/(numpy.sum(numpy.multiply(Gk,Gk)))
+        gamma = sum(multiply(Gkplus1-Gk,Gkplus1))
+        gamma = gamma/(sum(multiply(Gk,Gk)))
         Hk = Gkplus1 + gamma*Hk
         Gk = Gkplus1.copy()
 
