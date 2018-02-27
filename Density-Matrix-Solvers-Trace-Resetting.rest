@@ -6,7 +6,10 @@ the methods implemented are of the "Trace Resetting" variety.
 
 Method
 ================================================================================
-
+The trace resetting methods are similar to McWeeny purification, in that the
+Fermi function is recursively computed by applying low order polynomials. The
+trace resetting methods automatically adjust the applied polynomial to ensure
+that the final matrix has the correct trace value.
 
 How to Cite
 ================================================================================
