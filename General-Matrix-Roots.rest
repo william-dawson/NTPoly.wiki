@@ -27,6 +27,7 @@ How To Cite
 Please cite the following textbook.
 
 ::
+
   @book{higham2008functions,
   title={Functions of matrices: theory and computation},
   author={Higham, Nicholas J},
