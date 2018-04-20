@@ -7,15 +7,22 @@ On this page we go into detail about the compilation procedure for NTPoly.
 Dependencies
 ================================================================================
 Building NTPoly requires the following software:
+- A Fortran Compiler.
+- An MPI Installation (MPI-3 Standard+).
+- CMake (Version 3.2+).
 
-- CMake (version 3.2 and up)
-- MPI (Version 3 API)
-- SWIG (optional, version 3 and up)
-- Python 2.7+ (optional)
+The following optional software can greatly enhance the NTPoly experience:
+- A C++ Compiler (Optional): for building C++ bindings.
+- Doxygen (Optional): for building documentation.
+- Python (Optional, 2.7+): for testing.
+- MPI4PY (Optional): for testing.
+- SciPy (Optional): for testing.
+- NumPy (Optional): for testing.
+- SWIG (Optional, 3.0+): for building the Python bindings.
 
 CMake is used for the build system. SWIG is used to expose an interface to 
 languages other than Fortran, C, and C++. Python is used for testing NTPoly.
-SWIG is required to run the python tests, so it is definitely encouraged.
+SWIG exposesis required to run the python tests, so it is definitely encouraged.
 
 Toolchain Examples
 ================================================================================
@@ -34,8 +41,10 @@ at the configuration options.
   set(CMAKE_C_COMPILER mpiicc)
   set(CMAKE_CXX_COMPILER mpiicpc)
 
-  set(CXX_TOOLCHAINFLAGS "-openmp -lgomp")
-  set(F_TOOLCHAINFLAGS "-check bounds -O0 -fpp -qopenmp")
+  set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -qopenmp -lgomp -fPIC")                        
+  set(F_TOOLCHAINFLAGS_RELEASE "-O3 -fpp -qopenmp -fPIC") 
+  set(CXX_TOOLCHAINFLAGS_DEBUG "-O0 -qopenmp -lgomp -fPIC")                          
+  set(F_TOOLCHAINFLAGS_DEBUG "-check bounds -O0 -fpp -qopenmp -fPIC -DPURE=")
 
 Fortunately, in this case things aren't so difficult. We specify that it's a
 linux machine. We specify the MPI wrappers for C, C++, and Fortran. After
@@ -56,12 +65,19 @@ This isn't pretty. Here we go.
     set(CMAKE_CXX_COMPILER mpicxx)
 
     set(PYTHON_EXECUTABLE python2)
-    set(PYTHON_INCLUDE_DIRS /usr/local/Cellar/python/2.7.13_1/Frameworks/Python.framework/Versions/2.7/Headers)
-    set(PYTHON_INCLUDE_PATH /usr/local/Cellar/python/2.7.13_1/Frameworks/Python.framework/Headers/ /usr/local/lib/python2.7/site-packages/mpi4py/include)
-    set(PYTHON_LIBRARIES /usr/local/Cellar/python/2.7.13_1/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib)
+    execute_process(                                                                   
+    COMMAND ${PYTHON_EXECUTABLE} -c                                                
+    "                                                                                  
+    from distutils.sysconfig import get_python_lib                                     
+    path=get_python_lib(standard_lib=True)+\"/../../Python\"                           
+    print(path)"                                                                       
+    OUTPUT_VARIABLE PYTHON_LIBRARIES OUTPUT_STRIP_TRAILING_WHITESPACE)   
 
-    set(CXX_TOOLCHAINFLAGS "-openmp -lgomp")
-    set(F_TOOLCHAINFLAGS "-fbounds-check -O0 -cpp -fopenmp")
+    set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -openmp -framework Accelerate -lgomp")         
+    set(F_TOOLCHAINFLAGS_RELEASE "-O3 -cpp -fopenmp") 
+    set(CXX_TOOLCHAINFLAGS_DEBUG "-O0 -framework Accelerate")                          
+    set(F_TOOLCHAINFLAGS_DEBUG                                                         
+        "-fbounds-check -O0 -fexternal-blas -framework Accelerate -cpp -Wall -DPURE=")
 
 Unfortunately, the flavor of python that comes with the Mac doesn't have all the features we want. 
 The solution is to install a newer version using the brew package manager. However, CMake
@@ -81,9 +97,11 @@ Now for the K computer.
     set(CMAKE_C_COMPILER mpifccpx)
     set(CMAKE_Fortran_COMPILER mpifrtpx)
     set(CMAKE_CXX_COMPILER mpiFCCpx)
-    set(CXX_TOOLCHAINFLAGS "-Kfast,-Kparallel,openmp,optmsg=2 --linkfortran")
-    set(F_TOOLCHAINFLAGS "-Kfast,-Kparallel,openmp,optmsg=2 -Cpp")
-    set(PYTHON_INCLUDE_PATH "/path/to/home/include/python2.7")
+    set(CXX_TOOLCHAINFLAGS_RELEASE                                                     
+        "-Kfast,-Kparallel,openmp,optmsg=2 --linkfortran")                             
+    set(F_TOOLCHAINFLAGS_RELEASE "-Kfast,-Kparallel,openmp,optmsg=2 -Cpp") 
+    set(CXX_TOOLCHAINFLAGS_DEBUG "--linkfortran")                                      
+    set(F_TOOLCHAINFLAGS_DEBUG "-Cpp") 
 
 The compiler wrappers are supplied by Fujitsu. In this case, we show optimized
 flags such as ``-Kfast``. ``-Cpp`` is for the preprocessor, and ``--linkfortran``
