@@ -158,6 +158,12 @@ code that is compatible with the wrong version. You can look at the MacBook pro
 compilation section of this page to learn how to specify which python version
 NTPoly is linked against.
 
+Linking Using CMake
+--------------------------------------------------------------------------------
+It is also possible to link against NTPoly from a cmake based project using
+the `find_package` feature. The details of this kind of linking are provided
+in the `CMakeLinkage` example. 
+
 Travis CI Build
 ================================================================================
 As a last resort of compilation help, I think the Travis CI build can be 
