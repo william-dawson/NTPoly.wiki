@@ -159,8 +159,3 @@ Now we'll set the branch test to our new McWeeny test:
 Then you can run just this test by typing:
 
   ctest -R CurrentTest
-
-Core Iteration
-================================================================================
-Finally we can return to the first Fortran file and implement the actual
-McWeeny purification routine. First let's set up the local variables we'll need.
