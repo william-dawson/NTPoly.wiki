@@ -145,7 +145,20 @@ Now when one runs ``make test``, this test will be automatically executed.
 Note that this is a .py.in file. Any changes here require you to recompile
 the code, even though it is python. 
 
-Running every test 
+Running every test every time you make a change can get very time consuming.
+That is why I've provided a per branch testing facility. Go to the UnitTests
+directory, and copy the file ExampleBranchTest.sh to the exact name of your
+git branch:
+
+  cp ExampleBranchTest.sh McWeeny.sh
+
+Now we'll set the branch test to our new McWeeny test:
+
+  BRANCHTEST="test_chemistry.TestChemistry_r.test_mcweeny"
+
+Then you can run just this test by typing:
+
+  ctest -R CurrentTest
 
 Core Iteration
 ================================================================================
