@@ -14,6 +14,7 @@ For Hotelling's method in the context of electronic structure calculations,
 I think it is appropriate cite the following paper:
 
 ::
+
   @article{palser1998canonical,
   title={Canonical purification of the density matrix in electronic-structure theory},
   author={Palser, Adam HR and Manolopoulos, David E},
@@ -28,6 +29,7 @@ I think it is appropriate cite the following paper:
 Of course, the original work of Dr. Harold Hotelling should be recognized
 
 ::
+
   @article{hotelling1943some,
   title={Some new methods in matrix calculation},
   author={Hotelling, Harold},
@@ -42,6 +44,7 @@ Of course, the original work of Dr. Harold Hotelling should be recognized
 There is also a very nice later paper by Dr. Taisuke Ozaki:
 
 ::
+
   @article{ozaki2001efficient,
   title={Efficient recursion method for inverting an overlap matrix},
   author={Ozaki, T},
