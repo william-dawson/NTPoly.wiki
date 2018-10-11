@@ -6,6 +6,7 @@ add a McWeeny purification module. Clone a copy of NTPoly from the repository,
 and create a new branch to get started.
 
   git clone https://github.com/william-dawson/NTPoly.git
+
   git checkout -b McWeeny 
 
 
