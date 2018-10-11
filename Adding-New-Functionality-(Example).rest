@@ -125,45 +125,16 @@ This is also pretty much just copy and pasting.
 
 Compilation and Testing
 ================================================================================
-We've now added four new files. Each one of those files need to be added to the
-CMakeLists.txt files in their individual folders. Next, in the Swig directory,
-there is a file NTPolySwig.i . Here you need to add include statements for the
-new C++ header files. 
-
-``#include "McWeenySolvers.h"``
-
-``%include "McWeenySolvers.h"``
-
 Now let's add a new test that calls and verifies our McWeeny routine. In the
-UnitTests/Tests/ folder, there is testChemistry.py.in file. Here if we
+UnitTests/Tests/ folder, there is test_chemistry.py.in file. Here if we
 add a new test, Python will automatically add it to our unit testing setup. The
-Chemistry solvers have been specially set up to compare to some precomputed
-ground truth data.
+Chemistry solvers have been specially set up to compare to dense python routines.
 
 .. sourcecode:: python
 
   def test_mcweeny(self):
-    fock_matrix = nt.DistributedSparseMatrix(self.hamiltonian)
-    overlap_matrix = nt.DistributedSparseMatrix(self.overlap)
-    inverse_sqrt_matrix = nt.DistributedSparseMatrix(
-      fock_matrix.GetActualDimension())
-    density_matrix = nt.DistributedSparseMatrix(
-      fock_matrix.GetActualDimension())
-
-    permutation = nt.Permutation(fock_matrix.GetLogicalDimension())
-    permutation.SetRandomPermutation()
-    self.solver_parameters.SetLoadBalance(permutation)
-
-    nt.SquareRootSolvers.InverseSquareRoot(overlap_matrix,inverse_sqrt_matrix,
-      self.solver_parameters)
-    chemical_potential = 0.0
-    nt.McWeenySolvers.Solve(fock_matrix, inverse_sqrt_matrix,
-      density_matrix, chemical_potential, self.solver_parameters)
-
-    density_matrix.WriteToMatrixMarket(self.result_file)
-    comm.barrier()
-
-    self.check_full()
+        '''Test routines to compute the density matrix with TRS4.'''
+        self.basic_solver(nt.DensityMatrixSolvers.McWeeny)
 
 Now when one runs ``make test``, this test will be automatically executed.
 Note that this is a .py.in file. Any changes here require you to recompile
