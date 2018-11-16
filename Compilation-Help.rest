@@ -44,20 +44,28 @@ at the configuration options.
   set(CMAKE_C_COMPILER mpiicc)
   set(CMAKE_CXX_COMPILER mpiicpc)
 
-  set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -qopenmp -lgomp -fPIC")                        
-  set(F_TOOLCHAINFLAGS_RELEASE "-O3 -fpp -qopenmp -fPIC") 
-  set(CXX_TOOLCHAINFLAGS_DEBUG "-O0 -qopenmp -lgomp -fPIC")                          
-  set(F_TOOLCHAINFLAGS_DEBUG "-check bounds -O0 -fpp -qopenmp -fPIC -DPURE=")
+  # Library Files
+  set(TOOLCHAIN_LIBS "-lblas")
+
+  # Release suggestions
+  set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -openmp -lgomp -fPIC")
+  set(F_TOOLCHAINFLAGS_RELEASE "-O3 -cpp -openmp -fPIC")
+
+  # Debug suggestions
+  set(CXX_TOOLCHAINFLAGS_DEBUG "-O0 -openmp -fPIC")
+  set(F_TOOLCHAINFLAGS_DEBUG "-O0 -cpp -fPIC")
 
 Fortunately, in this case things aren't so difficult. We specify that it's a
 linux machine. We specify the MPI wrappers for C, C++, and Fortran. After
 the compilers are set, we set the compiler options. Here we have some debugging
 settings like ``-check bounds`` and ``-O0``. ``-fpp`` is needed to use the
-Fortran preprocessor, and ``-qopenmp`` for openmp parallelization.
+Fortran preprocessor, and ``-qopenmp`` for openmp parallelization. It is
+necessary to also pass the ``-fPIC`` flag because we will link with python using
+shared libraries.
 
 MacBook Pro with clang and gfortran
 --------------------------------------------------------------------------------
-This isn't pretty. Here we go.
+Here is the mac versions
 
 
 .. sourcecode:: cmake
@@ -66,29 +74,25 @@ This isn't pretty. Here we go.
     set(CMAKE_C_COMPILER mpicc)
     set(CMAKE_Fortran_COMPILER mpif90)
     set(CMAKE_CXX_COMPILER mpicxx)
+    set(PYTHON_EXECUTABLE python3)
 
-    set(PYTHON_EXECUTABLE python2)
-    execute_process(                                                                   
-    COMMAND ${PYTHON_EXECUTABLE} -c                                                
-    "                                                                                  
-    from distutils.sysconfig import get_python_lib                                     
-    path=get_python_lib(standard_lib=True)+\"/../../Python\"                           
-    print(path)"                                                                       
-    OUTPUT_VARIABLE PYTHON_LIBRARIES OUTPUT_STRIP_TRAILING_WHITESPACE)   
+    # Library Files
+    set(TOOLCHAIN_LIBS "-framework Accelerate -lgomp")
 
-    set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -openmp -framework Accelerate -lgomp")         
-    set(F_TOOLCHAINFLAGS_RELEASE "-O3 -cpp -fopenmp") 
-    set(CXX_TOOLCHAINFLAGS_DEBUG "-O0 -framework Accelerate")                          
-    set(F_TOOLCHAINFLAGS_DEBUG                                                         
-        "-fbounds-check -O0 -fexternal-blas -framework Accelerate -cpp -Wall -DPURE=")
+    # Release Suggestions
+    set(CXX_TOOLCHAINFLAGS_RELEASE "-O3 -openmp")
+    set(F_TOOLCHAINFLAGS_RELEASE "-O3 -cpp -fopenmp")
 
-Unfortunately, the flavor of python that comes with the Mac doesn't have all the features we want. 
-The solution is to install a newer version using the brew package manager. However, CMake
-gets very confused by all these versions of python sitting around, so we have to manually
-specify a lot. Here we run a small script using your python executable to hunt down
-those parameters.
+    # Debug suggestions
+    set(CXX_TOOLCHAINFLAGS_DEBUG "-O0")
+    set(F_TOOLCHAINFLAGS_DEBUG
+      "-fbounds-check -O0 -fexternal-blas -cpp -Wall -DPURE=")
 
-The flags are similar to the Intel case.
+Unfortunately, the flavor of python that comes with the Mac doesn't have all 
+the features we want. The solution is to install a newer version using the 
+brew package manager. However, CMake gets very confused by all these versions 
+of python sitting around. Thus you need to manually specify the executable
+of python, and then I have a CMake script hat determines the parameters.
 
 
 The K Computer
@@ -101,11 +105,18 @@ Now for the K computer.
     set(CMAKE_C_COMPILER mpifccpx)
     set(CMAKE_Fortran_COMPILER mpifrtpx)
     set(CMAKE_CXX_COMPILER mpiFCCpx)
-    set(CXX_TOOLCHAINFLAGS_RELEASE                                                     
-        "-Kfast,-Kparallel,openmp,optmsg=2 --linkfortran")                             
-    set(F_TOOLCHAINFLAGS_RELEASE "-Kfast,-Kparallel,openmp,optmsg=2 -Cpp") 
-    set(CXX_TOOLCHAINFLAGS_DEBUG "--linkfortran")                                      
-    set(F_TOOLCHAINFLAGS_DEBUG "-Cpp") 
+    set(CMAKE_Fortran_MODDIR_FLAG "-M")
+    
+    set(TOOLCHAIN_LIBS "")
+    
+    # Release Suggestions
+    set(CXX_TOOLCHAINFLAGS_RELEASE
+        "-Kfast,-Kparallel,openmp,optmsg=2 --linkfortran")
+    set(F_TOOLCHAINFLAGS_RELEASE "-Kfast,-Kparallel,openmp,optmsg=2 -Cpp")
+    
+    # Debug Suggestions
+    set(CXX_TOOLCHAINFLAGS_DEBUG "--linkfortran")
+    set(F_TOOLCHAINFLAGS_DEBUG "-Cpp")
 
 The compiler wrappers are supplied by Fujitsu. In this case, we show optimized
 flags such as ``-Kfast``. ``-Cpp`` is for the preprocessor, and ``--linkfortran``
