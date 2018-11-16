@@ -25,7 +25,7 @@ indentation level. When one exits that subroutine, it is necessary to call
 ``ExitSubLog`` to return the indentation level to how it was before.
 
 Two more important subroutines are the ``WriteElement`` and ``WriteListElement``
-subroutines. These allow you to write out a key and optional value of
+subroutines. These allow you to write out a key and value of
 various types to the log. For citations, there is also the a ``WriteCitation`` 
 subroutine that takes in a bibtex key (see the Citations.bib file).
 
@@ -41,7 +41,7 @@ to use NTPoly without interfering with their own logging system.
 
     IF (be_verbose) THEN
       CALL EnterSubLog
-      CALL WriteElement(key="Routine", text_value_in="log_example")
-      CALL WriteElement(key="Times_Printed", int_value_in=1)
+      CALL WriteElement(key="Routine", value="log_example")
+      CALL WriteElement(key="Times_Printed", value=1)
       CALL ExitSubLog
     END IF
