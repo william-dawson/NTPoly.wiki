@@ -26,3 +26,17 @@ in the Citations.bib file.
 
 For floating point values, please use the types in the DataTypesModule. This
 helps maintain C compatibility and makes it easier to change the precision. 
+
+# Drafting New Releases
+
+The following steps should be taken before pushing a new release:
+
+* Check compilation with Intel compilers.
+* Check compilation with Fujitsu compilers.
+* Check compilation with Cray compilers.
+* Confirm test results on Travis.
+* Confirm test results on a local machine.
+* Check the examples.
+* Read the documentation.
+* Run beautification on files.
+* Check 80 column limit on source files.
