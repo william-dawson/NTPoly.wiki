@@ -40,3 +40,4 @@ The following steps should be taken before pushing a new release:
 * Read the documentation.
 * Run beautification on files.
 * Check 80 column limit on source files.
+* Add the new documentation to the gh-pages.
