@@ -31,6 +31,7 @@ helps maintain C compatibility and makes it easier to change the precision.
 
 The following steps should be taken before pushing a new release:
 
+* Check for warnings when compiling. 
 * Check compilation with Intel compilers.
 * Check compilation with Fujitsu compilers.
 * Check compilation with Cray compilers.
