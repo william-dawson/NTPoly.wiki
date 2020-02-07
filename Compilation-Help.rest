@@ -11,10 +11,10 @@ Building NTPoly requires the following software:
 - A Fortran Compiler.
 - An MPI Installation (MPI-3 Standard+).
 - CMake (Version 3.2+).
+- BLAS: for multiplying dense matrices, if they emerge in the calculation.
 
 The following optional software can greatly enhance the NTPoly experience:
 
-- BLAS: for multiplying dense matrices, if they emerge in the calculation.
 - A C++ Compiler for building C++ bindings.
 - Doxygen: for building documentation.
 - Python (Version 2.7+): for testing.
@@ -175,16 +175,16 @@ It is also possible to link against NTPoly from a cmake based project using
 the `find_package` feature. The details of this kind of linking are provided
 in the `CMakeLinkage` example. 
 
-Travis CI Build
+Github Actions Build
 ================================================================================
-As a last resort of compilation help, I think the Travis CI build can be 
-instructive. You can read the ``.travis.yml`` file to see in detail what
-steps are performed to compile NTPoly from scratch on Ubuntu Trusty Tahr. 
+As a last resort of compilation help, I think the Github actions build can be 
+instructive. You can read the ``.github/workflows/ci.yml`` file to see in detail
+what steps are performed to compile NTPoly from scratch on Ubuntu. 
 
 Using aptitude, we install ``gfortran``, the python development environment,
 ``doxygen``, and ``cmake``. Depending on your version of Linux, you might also
 be able to install ``openmpi`` and ``swig`` using aptitude, but we install from
-source because we need to use newer versions than are in the Trusty Tahr
+source because we need to use newer versions than are in the standard
 repositories. 
 
 We also install ``scipy``, ``numpy``, and ``mpi4py`` using ``pip``. From there,
