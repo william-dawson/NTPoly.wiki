@@ -33,9 +33,8 @@ The following steps should be taken before pushing a new release:
 
 * Check for warnings when compiling. 
 * Check compilation with Intel compilers.
-* Check compilation with Fujitsu compilers.
 * Check compilation with Cray compilers.
-* Confirm test results on Travis.
+* Confirm test results on github-actions.
 * Confirm test results on a local machine.
 * Check the examples.
 * Read the documentation.
