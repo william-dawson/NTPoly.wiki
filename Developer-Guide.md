@@ -17,9 +17,11 @@ also optionally be documented this way.
 All text that is written to the console should be written through the logging
 module (this makes it easier to parse the output).
 
-The source code is beautified using the atom beautify package. If you don't
-want to install a beautifier that is ok, just mention that you need someone
-to run a beautify script in your pull request. 
+The source code is beautified using emacs for Fortran, clang-format in the
+llvm style for C/C++, and flake8 for python. To beautify the code, you can
+type: `bash UnitTests/lint.sh`. If you don't want to install the beautifiers
+that is ok, just mention that you need someone to run a beautify script in your 
+pull request. 
 
 If your code makes use of something from the literature, put a reference to it
 in the Citations.bib file. 
